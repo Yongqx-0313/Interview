@@ -26,4 +26,27 @@
     {% endfor %}
   </tbody>
 </table>
+
+<form method="get" style="margin-top:8px;">
+  <label>
+    <input type="checkbox" name="missing_student" value="1"
+      {% if missing_student == "1" %}checked{% endif %}>
+    Show only registrations missing a student
+  </label>
+
+  <button type="submit" class="btn">Filter</button>
+
+  {% if missing_student %}
+      <button
+        type="button"
+        class="btn"
+        onclick="window.location.href='{% url 'camps:registration_list' %}'"
+      >
+    Clear
+  </button>
+  {% endif %}
+</form>
+
+<hr>
 {% endblock %}
+

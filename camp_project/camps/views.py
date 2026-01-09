@@ -55,8 +55,23 @@ def camp_detail(request, id):
 
 
 def registration_list(request):
-    regs = ParentRegistration.objects.all().select_related("student")
-    return render(request, "camps/registration_list.html", {"regs": regs})
+    # regs = ParentRegistration.objects.all().select_related("student")
+    # return render(request, "camps/registration_list.html", {"regs": regs})
+    qs = ParentRegistration.objects.select_related("student")
+
+    missing_student = request.GET.get("missing_student")
+
+    if missing_student == "1":
+        qs = qs.filter(student__isnull=True)
+
+    return render(
+        request,
+        "camps/registration_list.html",
+        {
+            "regs": qs,
+            "missing_student": missing_student,
+        },
+    )
 
 
 def registration_create(request):
