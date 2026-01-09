@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Camp Detail{% endblock %}
+
+{% block content %}
+<h1>{{ camp.name }}</h1>
+
+<p>
+  {{ camp.start_date }} → {{ camp.end_date }}
+</p>
+
+<h2>Registrations</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parent name</th>
+      <th>Email</th>
+      <th>Has student</th>
+      <th>Duration</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for reg in registrations %}
+      <tr>
+        <td>{{ reg.parent_registration.parent_name }}</td>
+        <td>{{ reg.parent_registration.email }}</td>
+        <td>
+          {% if reg.parent_registration.student %}
+            Yes
+          {% else %}
+            No
+          {% endif %}
+        </td>
+        <td>{{ reg.get_duration_weeks_display }}</td>
+      </tr>
+    {% empty %}
+      <tr>
+        <td colspan="4">No registrations yet.</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

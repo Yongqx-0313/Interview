@@ -35,6 +35,21 @@ def camp_create(request):
 
     return render(request, "camps/camp_form.html", {"form": form})
 
+def camp_detail(request, id):
+    camp = get_object_or_404(Camp, id=id)
+
+    registrations = camp.registrations.select_related(
+        "parent_registration",
+        "parent_registration__student",
+    )
+
+    context = {
+        "camp": camp,
+        "registrations": registrations,
+    }
+
+    return render(request, "camps/camp_detail.html", context)
+
 
 # --- Parent Registrations ---
 

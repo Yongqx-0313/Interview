@@ -7,6 +7,7 @@ urlpatterns = [
     path("", views.home, name="home"),
     path("camps/", views.camp_list, name="camp_list"),
     path("camps/new/", views.camp_create, name="camp_create"),
+    path("camps/<int:id>/", views.camp_detail, name="camp_detail"),
     path("registrations/", views.registration_list, name="registration_list"),
     path("registrations/new/", views.registration_create, name="registration_create"),
     path(

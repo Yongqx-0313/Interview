@@ -21,6 +21,9 @@
         <td>{{ camp.start_date }} → {{ camp.end_date }}</td>
         <td>{{ camp.total_registrations }}</td>
         <td>{{ camp.missing_students }}</td>
+        <td><a class="btn" href="{% url 'camps:camp_detail' id=camp.id %}">
+      View details
+    </a></td>
       </tr>
     {% empty %}
       <tr><td colspan="4">No camps yet.</td></tr>
