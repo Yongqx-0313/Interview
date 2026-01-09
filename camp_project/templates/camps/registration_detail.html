@@ -26,8 +26,28 @@
   {% if camp_regs %}
     <ul>
       {% for cr in camp_regs %}
-        <li>{{ cr.camp.name }} — {{ cr.duration_weeks }} week(s)</li>
+        <li style="display:flex; align-items:center; gap:10px;">
+          <span>
+            {{ cr.camp.name }} — {{ cr.get_duration_weeks_display }}
+          </span>
+
+          <form
+            method="post"
+            action="{% url 'camps:camp_registration_delete' pk=cr.pk %}"
+            style="display:inline"
+          >
+            {% csrf_token %}
+            <button
+              class="btn"
+              type="submit"
+              onclick="return confirm('Delete this camp registration?');"
+            >
+              Delete
+            </button>
+          </form>
+        </li>
       {% endfor %}
+    </ul>
     </ul>
   {% else %}
     <p class="muted">No camp registrations yet.</p>

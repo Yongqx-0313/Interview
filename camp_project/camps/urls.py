@@ -23,4 +23,10 @@ urlpatterns = [
         views.registration_add_camp,
         name="registration_add_camp",
     ),
+    path(
+        "registrations/camp/<int:pk>/delete/",
+        views.camp_registration_delete,
+        name="camp_registration_delete",
+    ),
+
 ]

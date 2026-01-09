@@ -2,7 +2,8 @@ from django.db.models import Count, Q
 from django.shortcuts import get_object_or_404, redirect, render
 
 from .forms import CampForm, ParentRegistrationForm, StudentForm, CampRegistrationForm
-from .models import Camp, ParentRegistration, Student
+from .models import Camp, ParentRegistration, Student, CampRegistration
+from django.views.decorators.http import require_POST
 
 
 def home(request):
@@ -138,3 +139,13 @@ def registration_add_camp(request, pk: int):
             pass
 
     return redirect("camps:registration_detail", pk=reg.pk)
+
+@require_POST
+def camp_registration_delete(request, pk: int):
+    camp_reg = get_object_or_404(CampRegistration, pk=pk)
+
+    parent_reg_id = camp_reg.parent_registration_id
+
+    camp_reg.delete()
+
+    return redirect("camps:registration_detail", pk=parent_reg_id)
